@@ -1,0 +1,137 @@
+<!DOCTYPE html>
+<html lang="es" data-theme="dark">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>MotorGrid 26/27 | Calendario Global de Motorsport</title>
+  <link rel="stylesheet" href="styles.css">
+  <script src="app.js" defer></script>
+</head>
+<body>
+  <header class="app-header">
+    <div class="container header-inner">
+      <button type="button" class="brand" id="brandHomeBtn" aria-label="Volver a la vista principal de categorías">
+        <span class="brand-badge" aria-hidden="true">MG</span>
+        <div class="brand-text">
+          <h1>MotorGrid <span class="neon-accent">26/27</span></h1>
+          <p class="subtitle">Calendario unificado de motorsport · 2026–2027</p>
+        </div>
+      </button>
+
+      <div class="header-actions">
+        <div class="tz-pill" id="apiStatusPill" title="Estado de sincronización de datos">
+          <span class="api-dot" id="apiDot" aria-hidden="true"></span>
+          <span id="apiStatusText">Calendarios 26/27 cargados</span>
+        </div>
+
+        <div class="tz-pill" id="tzIndicator" title="Zona horaria detectada automáticamente">
+          <span class="tz-dot" aria-hidden="true"></span>
+          <span id="tzText">Detectando zona horaria...</span>
+        </div>
+
+        <button type="button" class="btn btn-neon" id="exportVisibleBtn">
+          Exportar vista (.ics)
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <main class="container">
+    <!-- Buscador siempre visible -->
+    <section class="hero-search" aria-label="Buscador global de eventos y categorías">
+      <div class="search-wrapper">
+        <label for="globalSearchInput" class="sr-only">Buscar carrera, circuito, país o categoría</label>
+        <input
+          type="search"
+          id="globalSearchInput"
+          placeholder="Buscar Gran Premio, circuito (Madring, Spa, Le Mans, Motegi...), país o categoría..."
+          autocomplete="off"
+        >
+        <button type="button" class="btn-clear-search hidden" id="clearSearchBtn" aria-label="Limpiar búsqueda">
+          ✕
+        </button>
+      </div>
+    </section>
+
+    <!-- VISTA 1: Vista previa con todas las categorías -->
+    <section id="categoriesView" class="categories-section" aria-label="Categorías de Motorsport">
+      <div class="section-header">
+        <h2>Disciplinas y Campeonatos</h2>
+        <p id="totalCatalogSummary">Selecciona una categoría para explorar todas sus rondas y exportar sesiones</p>
+      </div>
+      <div id="categoriesGrid" class="categories-grid">
+        <!-- Tarjetas de categorías generadas dinámicamente desde app.js -->
+      </div>
+    </section>
+
+    <!-- VISTA 2: Eventos de la categoría seleccionada o búsqueda activa -->
+    <section id="eventsView" class="events-section hidden" aria-label="Eventos de motorsport">
+      <div class="events-toolbar">
+        <div class="toolbar-top">
+          <button type="button" class="btn btn-back" id="backToCategoriesBtn">
+            ← Todas las categorías
+          </button>
+          <div class="active-category-header" id="activeCategoryHeader"></div>
+        </div>
+
+        <div class="subfilters-grid">
+          <div class="filter-group">
+            <label for="seasonFilter">Temporada</label>
+            <select id="seasonFilter">
+              <option value="ALL">2026 (Restante) + 2027</option>
+              <option value="2026">2026 (Cierre)</option>
+              <option value="2027">2027 (Completa)</option>
+            </select>
+          </div>
+
+          <div class="filter-group">
+            <label for="monthFilter">Mes</label>
+            <select id="monthFilter">
+              <option value="ALL">Todos los meses</option>
+              <option value="0">Enero</option>
+              <option value="1">Febrero</option>
+              <option value="2">Marzo</option>
+              <option value="3">Abril</option>
+              <option value="4">Mayo</option>
+              <option value="5">Junio</option>
+              <option value="6">Julio</option>
+              <option value="7">Agosto</option>
+              <option value="8">Septiembre</option>
+              <option value="9">Octubre</option>
+              <option value="10">Noviembre</option>
+              <option value="11">Diciembre</option>
+            </select>
+          </div>
+
+          <div class="filter-group">
+            <label for="statusFilter">Estado</label>
+            <select id="statusFilter">
+              <option value="UPCOMING">Próximos y en curso</option>
+              <option value="ALL">Todos los eventos</option>
+              <option value="PAST">Finalizados</option>
+            </select>
+          </div>
+        </div>
+
+        <div class="toolbar-footer">
+          <p class="results-counter" id="resultsCounter" aria-live="polite">0 eventos</p>
+          <button type="button" class="btn btn-ghost" id="resetSubfiltersBtn">Restablecer filtros</button>
+        </div>
+      </div>
+
+      <div id="eventsGrid" class="events-grid"></div>
+
+      <div id="emptyState" class="empty-state hidden" role="status">
+        <h3>Sin eventos para esta selección</h3>
+        <p>Prueba a cambiar el filtro de mes o temporada, o vuelve a la vista general de categorías.</p>
+      </div>
+    </section>
+  </main>
+
+  <footer class="app-footer">
+    <div class="container">
+      <p>MotorGrid · Horarios convertidos automáticamente desde UTC a tu hora local. Citas 2027 marcadas como <strong>Horario Provisional</strong> tienen fecha oficial confirmada y hora estimada hasta publicación FIA/FIM.</p>
+    </div>
+  </footer>
+</body>
+</html>
